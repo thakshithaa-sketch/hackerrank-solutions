@@ -7,6 +7,12 @@
 // Language    java
 // Status      Accepted
 // Submitted   2026-12-24, 08:07 a.m.
+// Technique   scanner-buffer-clearing
+// Time        O(1)
+// Space       O(1)
+// Insight     The implementation consumes the trailing newline character left in the buffer by nextDouble() using an empty nextLine() call to ensure the subsequent string input is read correctly.
+// Interview   Before: "I am getting an empty string when reading the input." After: "The scanner's nextInt and nextDouble methods leave a newline character in the buffer, which causes the nextLine method to return prematurely. Consuming that newline with an extra nextLine call ensures O(1) time complexity for reading the full string."
+// Pitfalls    (1) Failing to consume the newline character after nextDouble() causes the subsequent nextLine() to read an empty string instead of the intended input.  (2) Assuming nextLine() behaves like next() when reading strings containing spaces, which leads to incomplete input capture.
 // ──────────────────────────────────────────────────
 
 import java.util.Scanner;
