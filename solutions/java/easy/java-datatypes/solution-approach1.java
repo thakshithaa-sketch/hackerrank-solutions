@@ -7,6 +7,12 @@
 // Language    java
 // Status      Accepted
 // Submitted   2026-12-26, 07:25 p.m.
+// Technique   exception-based-range-checking
+// Time        O(T)
+// Space       O(1)
+// Insight     The implementation uses a try-catch block to handle inputs exceeding the capacity of a 64-bit long, while checking primitive bounds sequentially for valid long values.
+// Interview   Before: "How do you check if a number fits in multiple Java primitives?" After: "I use sequential range checks against the defined min/max constants for each type. Since the input can exceed long capacity, I use a try-catch block to handle overflow, resulting in O(T) time complexity."
+// Pitfalls    (1) Failing to use the 'L' suffix for long literals, which causes compilation errors for values outside the int range.  (2) Incorrectly assuming that catching an Exception is sufficient for all overflow cases without considering the Scanner's behavior.  (3) Ordering the primitive checks incorrectly, as the problem requires printing all applicable types in increasing order of size.
 // ──────────────────────────────────────────────────
 
 import java.util.*;
