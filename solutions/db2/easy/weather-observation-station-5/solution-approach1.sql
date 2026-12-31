@@ -7,6 +7,12 @@
 -- Language    db2
 -- Status      Accepted
 -- Submitted   2026-12-31, 09:43 a.m.
+-- Technique   order-by-length-and-lexicographical
+-- Time        O(N log N)
+-- Space       O(N)
+-- Insight     The query sorts the city names by length and then alphabetically to isolate the extreme values using the FETCH FIRST clause.
+-- Interview   Before: "How do I find the shortest and longest strings with tie-breaking rules?" After: "I use ORDER BY with multiple columns to handle length and alphabetical tie-breaking, then limit the result to one row. This approach runs in O(N log N) time due to sorting."
+-- Pitfalls    (1) Failing to include the secondary alphabetical sort column causes incorrect tie-breaking when multiple cities share the same minimum or maximum length.  (2) Using DESC for the alphabetical sort in the second query instead of ASC violates the requirement to choose the first city alphabetically for both cases.
 -- ──────────────────────────────────────────────────
 
 
